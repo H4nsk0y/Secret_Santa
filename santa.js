@@ -55,8 +55,41 @@ function addSparks() {
     spark.style.setProperty("--spark-y", Math.round(Math.sin(angle) * distance) + "px");
     spark.style.setProperty("--spark-color", colors[index % colors.length]);
     spark.style.setProperty("--spark-size", (11 + (index % 4) * 3) + "px");
-    spark.style.setProperty("--spark-delay", (420 + (index % 4) * 38) + "ms");
+    spark.style.setProperty("--spark-delay", (820 + (index % 4) * 38) + "ms");
     sparks.append(spark);
+  }
+}
+
+function celebrateGift() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bounds = document.querySelector(".gift").getBoundingClientRect();
+  const celebration = document.createElement("div");
+  celebration.className = "celebration";
+  celebration.setAttribute("aria-hidden", "true");
+  document.body.append(celebration);
+  const colors = ["#c99745", "#a73549", "#52775e"];
+  for (let index = 0; index < 48; index += 1) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.textContent = index % 3 === 0 ? "✦" : "•";
+    piece.style.color = colors[index % colors.length];
+    piece.style.left = bounds.x + bounds.width / 2 + "px";
+    piece.style.top = bounds.y + "px";
+    celebration.append(piece);
+    const drift = (Math.random() - 0.5) * Math.min(innerWidth * 0.95, 850);
+    piece.animate([
+      { opacity: 0, transform: "translate(-50%, 0) scale(.4)" },
+      { opacity: 1, transform: "translate(" + drift * 0.5 + "px, -100px) rotate(90deg)", offset: 0.28 },
+      { opacity: 0, transform: "translate(" + drift + "px, " + innerHeight * 0.65 + "px) rotate(300deg)" },
+    ], {
+      duration: 1800 + Math.random() * 700,
+      delay: 650 + Math.random() * 150,
+      easing: "cubic-bezier(.16,.55,.35,1)",
+      fill: "both",
+    }).finished.then(() => {
+      piece.remove();
+      if (!celebration.childElementCount) celebration.remove();
+    });
   }
 }
 
@@ -110,6 +143,7 @@ async function prepareGift() {
     recipient.textContent = invitation.recipient;
     letter.hidden = false;
     addSparks();
+    celebrateGift();
     letter.addEventListener("animationend", () => recipient.focus({ preventScroll: true }), { once: true });
     scene.classList.add("open");
     reveal.hidden = true;

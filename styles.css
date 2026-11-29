@@ -134,6 +134,32 @@ h1 {
   background: radial-gradient(ellipse, #5e2a2355, transparent 68%);
 }
 
+.gift::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -100% -35% -25%;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(ellipse, #ffedba 0%, #edba5559 35%, transparent 69%);
+}
+
+.open .gift { animation: gift-anticipation .4s ease-in-out both; }
+.open .gift::after { animation: gift-glow 2s .2s ease-out both; }
+
+@keyframes gift-anticipation {
+  20%, 60% { rotate: -3deg; translate: 0 -2px; }
+  40%, 80% { rotate: 3deg; translate: 0 -3px; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+
+@keyframes gift-glow {
+  0% { opacity: 0; scale: .5; }
+  35% { opacity: 1; scale: 1.1; }
+  100% { opacity: .45; scale: 1; }
+}
+
 .wrapping {
   background-image: var(--paper-pattern), var(--paper-light);
   background-size: 32px 10px, 10px 32px, 16px 16px, auto;
@@ -242,6 +268,22 @@ h1 {
   background: linear-gradient(150deg, #fffcf1, #faeacf);
   box-shadow: inset 0 0 0 4px #f6dfb7, 0 4px 12px #6e3e2929;
   opacity: 0;
+  overflow: hidden;
+}
+
+.letter::after {
+  content: "";
+  position: absolute;
+  inset: -70% -20%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, #ffffffaa 48%, transparent 60%);
+  transform: translateX(-100%);
+}
+
+.open .letter::after { animation: letter-shine 1.1s 1.45s ease-in-out both; }
+
+@keyframes letter-shine {
+  to { transform: translateX(100%); }
 }
 
 .letter-star { color: var(--gold); font: 23px/1 Georgia, serif; }
@@ -261,8 +303,8 @@ h2 {
 }
 
 h2:focus { outline: none; }
-.open .gift-lid { animation: lift-lid .72s cubic-bezier(.25,.65,.25,1) both; }
-.open .letter { animation: raise-letter .82s .27s cubic-bezier(.2,.7,.25,1) both; }
+.open .gift-lid { animation: lift-lid .72s .4s cubic-bezier(.25,.65,.25,1) both; }
+.open .letter { animation: raise-letter .82s .67s cubic-bezier(.2,.7,.25,1) both; }
 
 @keyframes frame-in {
   from { opacity: 0; transform: translateY(12px); }
@@ -294,6 +336,19 @@ h2:focus { outline: none; }
 }
 
 .sparks { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  font: 22px/1 Georgia, serif;
+  text-shadow: 0 1px 2px #fff9;
+}
 .spark {
   position: absolute;
   left: 50%;
@@ -375,5 +430,5 @@ h2:focus { outline: none; }
     animation-delay: 0ms !important;
     transition: none !important;
   }
-  .sparks { display: none; }
+  .sparks, .celebration, .gift::after, .letter::after { display: none; }
 }
