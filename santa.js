@@ -11,6 +11,32 @@ const sparks = document.querySelector("#sparks");
 const song = document.querySelector("#song");
 const sound = document.querySelector("#sound");
 const sampleInvitation = {"recipient":"Найка","addressee":"Шихсакит младший"};
+const tracks = [
+  "./assets/jingle-bell-rock.mp3",
+  "./assets/music/let-it-snow.m4a",
+  "./assets/music/rockin-around-the-christmas-tree.mp3",
+  "./assets/music/all-i-want-for-christmas-is-you.mp3",
+  "./assets/music/jingle-bells.mp3",
+];
+
+function chooseTrack() {
+  let previousTrack;
+  try {
+    previousTrack = localStorage.getItem("secretSanta.lastTrack");
+  } catch {
+    // Track selection also works when browser storage is unavailable.
+  }
+  const choices = tracks.filter((track) => track !== previousTrack);
+  const track = choices[Math.floor(Math.random() * choices.length)];
+  song.src = track;
+  try {
+    localStorage.setItem("secretSanta.lastTrack", track);
+  } catch {
+    // Saving the last track is optional.
+  }
+}
+
+chooseTrack();
 
 function decodeBase64Url(value) {
   if (!/^[A-Za-z0-9_-]+$/.test(value)) {

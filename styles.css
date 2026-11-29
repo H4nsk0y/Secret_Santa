@@ -50,8 +50,55 @@ button:focus-visible { outline: 2px solid #8b3038; outline-offset: 5px; }
 }
 
 .holiday-photo {
-  background: #b59c82 url("./assets/holiday-window.webp") center / cover no-repeat;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #5d4c3d;
 }
+
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .85s ease, visibility .85s;
+}
+
+.photo-slide.is-active { opacity: 1; visibility: visible; }
+
+.photo-slide::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  background: var(--photo) center / cover no-repeat;
+  filter: blur(22px) brightness(.7);
+}
+
+.photo-slide img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  object-fit: contain;
+}
+
+.photo-pause {
+  position: absolute;
+  z-index: 1;
+  bottom: 14px;
+  right: 14px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #ffffff70;
+  border-radius: 24px;
+  background: #33271de0;
+  color: #fff9ef;
+  font-size: 12px;
+}
+
+.photo-pause:hover { background: #251b14; }
+.photo-pause:disabled { cursor: default; }
 
 .invitation {
   display: flex;
@@ -417,8 +464,7 @@ h2:focus { outline: none; }
     border-radius: 18px;
   }
   .holiday-photo {
-    height: clamp(144px, 22svh, 220px);
-    background-position: center 51%;
+    height: clamp(300px, 62svh, 520px);
   }
   .invitation { padding: 27px 16px 12px; }
   .scene { max-width: 340px; height: clamp(250px, 35svh, 305px); }

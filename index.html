@@ -7,14 +7,20 @@
   <meta name="referrer" content="no-referrer">
   <title>Тайный Санта</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=4">
-  <script defer src="./santa.js?v=4"></script>
-  <script defer src="./snow.js?v=3"></script>
+  <link rel="stylesheet" href="./styles.css?v=5">
+  <script defer src="./santa.js?v=5"></script>
+  <script defer src="./gallery.js?v=1"></script>
+  <script defer src="./snow.js?v=4"></script>
 </head>
 <body>
   <main class="page">
     <div class="frame">
-      <div class="holiday-photo" aria-hidden="true"></div>
+      <section class="holiday-photo" aria-label="Семейные новогодние фотографии">
+        <div class="photo-slide is-active" style="--photo: url('./assets/family/photo-1.webp')">
+          <img src="./assets/family/photo-1.webp" alt="Семейное фото 1 из 9" fetchpriority="high">
+        </div>
+        <button type="button" class="photo-pause" id="photo-pause" hidden>Приостановить фото</button>
+      </section>
       <div class="invitation">
         <div class="heading">
           <p class="addressee" id="addressee" hidden></p>
@@ -47,7 +53,7 @@
         </div>
       </div>
 
-      <audio id="song" src="./assets/jingle-bell-rock.mp3" preload="none" loop></audio>
+      <audio id="song" preload="none" loop></audio>
       <noscript>Включи JavaScript, чтобы открыть подарок.</noscript>
     </div>
   </main>

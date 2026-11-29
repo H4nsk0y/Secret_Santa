@@ -26,7 +26,7 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context?.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.min(320, Math.max(120, Math.round(width / 4.5)));
+    const count = Math.min(260, Math.max(96, Math.round(width / 5.5)));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
